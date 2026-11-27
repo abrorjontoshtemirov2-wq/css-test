@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML va CSS testi — 40 savol</title>
+<style>
+:root{--bg:#f3f6fb;--card:rgba(255,255,255,.8);--g1:#e6efff;--g2:#f3e6ff;--g3:#e2fbf1;--ink:#1b2430;--muted:#5d6b7e;--line:#d9e1ec;--accent:#2457d6;--ok:#13795b;--okbg:#e2f5ee;--bad:#b3261e;--badbg:#fbe8e6}
+@media (prefers-color-scheme:dark){:root{--bg:#10151d;--card:rgba(25,34,48,.78);--g1:#0e1422;--g2:#1a1235;--g3:#0b2430;--ink:#e8edf5;--muted:#9aa8bb;--line:#2a3648;--accent:#7aa2ff;--ok:#5fd3a8;--okbg:#14352b;--bad:#ff8f87;--badbg:#3b1b19}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(125deg,var(--g1),var(--g2),var(--g3),var(--g1));background-size:300% 300%;animation:gradShift 18s ease infinite;color:var(--ink);line-height:1.5;min-height:100vh;display:flex;justify-content:center;padding:20px}
+main{width:100%;max-width:680px}
+h1{font-size:1.9rem;margin:8px 0 4px;background:linear-gradient(90deg,#5b8cff,#ff5fa2,#ffb020,#22d3a0,#5b8cff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradText 6s linear infinite}
+p.sub{color:var(--muted);margin:0 0 20px}
+.card{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 40px rgba(91,140,255,.18),0 2px 10px rgba(255,95,162,.10);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5b8cff,#ff5fa2,#ffb020);transition:width .5s cubic-bezier(.3,.7,.3,1)}
+.meta span{display:inline-block}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.q{font-size:1.15rem;font-weight:600;margin:0 0 16px}
+.q code,.opt code{background:var(--bg);padding:1px 6px;border-radius:5px;font-family:ui-monospace,Consolas,monospace;font-size:.95em}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.btn{font:inherit;font-weight:600;background:linear-gradient(135deg,#5b8cff,#a85bff);box-shadow:0 6px 18px rgba(120,100,255,.4);color:#fff;border:0;border-radius:10px;padding:12px 22px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;justify-content:flex-end;margin-top:6px}
+.score{font-size:3rem;font-weight:800;margin:0}
+.rev{border-top:1px solid var(--line);padding:12px 0;font-size:.95rem}
+.rev b{display:block}
+.rev .y{color:var(--ok)}.rev .n{color:var(--bad)}
+.why{background:var(--badbg);border-left:4px solid var(--bad);border-radius:8px;padding:12px 14px;margin:4px 0 12px;font-size:.95rem}
+.why b{color:var(--bad)}
+.why code{background:transparent;padding:0}
+.hide{display:none}
+main{position:relative;z-index:1}
+.bg{position:fixed;inset:-40px;transition:transform .4s ease-out;overflow:hidden;z-index:0;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45}
+.b1{background:#5b8cff;width:380px;height:380px;top:-80px;left:-60px;animation:drift1 18s ease-in-out infinite alternate}
+.b2{width:340px;height:340px;bottom:-80px;right:-40px;background:#22d3a0;animation:drift2 22s ease-in-out infinite alternate}
+.sym{position:absolute;bottom:-60px;text-shadow:0 0 14px currentColor;font-family:ui-monospace,Consolas,monospace;font-weight:700;opacity:0;animation:floatUp linear infinite}
+.b3{background:#ff5fa2;width:300px;height:300px;top:35%;right:-80px;animation:drift3 20s ease-in-out infinite alternate}
+.b4{background:#ffb020;width:260px;height:260px;bottom:10%;left:-60px;animation:drift4 24s ease-in-out infinite alternate}
+.shp{position:absolute;border:3px solid;opacity:.5;animation:spin linear infinite}
+@keyframes drift3{to{transform:translate(-45vw,-25vh) scale(1.3)}}
+@keyframes drift4{to{transform:translate(50vw,-20vh) scale(1.35)}}
+@keyframes spin{from{transform:translateY(0) rotate(0)}50%{transform:translateY(-40px) rotate(180deg)}to{transform:translateY(0) rotate(360deg)}}
+@keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes gradText{to{background-position:300% 0}}
+@keyframes drift1{to{transform:translate(35vw,30vh) scale(1.25)}}
+@keyframes drift2{to{transform:translate(-35vw,-30vh) scale(1.2)}}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.7}90%{opacity:.7}100%{transform:translateY(-115vh) rotate(60deg);opacity:0}}
+@keyframes slideIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes enter{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+@keyframes bump{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+.anim{animation:slideIn .4s ease both}
+.opt{transition:border-color .2s,background .2s,transform .15s}
+.opt:hover:not(:disabled){transform:translateX(4px)}
+.opt.ok{animation:pop .45s ease}
+.opt.bad{animation:shake .45s ease}
+.why{animation:drop .3s ease}
+.card.enter{animation:enter .5s ease both}
+.btn{transition:transform .15s,opacity .2s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn:active:not(:disabled){transform:scale(.96)}
+.bump{animation:bump .3s ease}
+.conf{position:fixed;top:0;width:10px;height:14px;border-radius:2px;pointer-events:none;z-index:9;animation:fall linear forwards}
+@media (prefers-reduced-motion:reduce){.sym,.shp{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+<main>
+<h1>HTML va CSS testi</h1>
+<p class="sub">40 ta savol. Har bir savolda bitta to‘g‘ri javob bor.</p>
+
+<section class="card" id="quiz">
+  <div class="bar"><i id="fill"></i></div>
+  <div class="meta"><span id="num"></span><span id="sc"></span></div>
+  <p class="q" id="q"></p>
+  <div id="opts"></div>
+  <div class="why hide" id="why"></div>
+  <div class="row"><button class="btn" id="next" disabled>Keyingi</button></div>
+</section>
+
+<section class="card hide" id="result">
+  <p class="score" id="final"></p>
+  <p id="msg"></p>
+  <div id="review"></div>
+  <div class="row"><button class="btn" id="again">Qayta boshlash</button></div>
+</section>
+</main>
+
+<script>
+// Savollar: [savol, [variantlar], to'g'ri javob indeksi]
+const Q = [
+["Veb-sahifa tuzilmasini yaratish uchun qaysi til ishlatiladi?",["HTML","CSS","Python","SQL"],0],
+["<code>&lt;a&gt;</code> tegi nima uchun ishlatiladi?",["Rasm qo‘yish","Havola yaratish","Jadval yaratish","Ro‘yxat yaratish"],1],
+["Eng katta sarlavha qaysi teg bilan yoziladi?",["<code>&lt;h6&gt;</code>","<code>&lt;head&gt;</code>","<code>&lt;h1&gt;</code>","<code>&lt;title&gt;</code>"],2],
+["Rasm qo‘yish uchun qaysi teg ishlatiladi?",["<code>&lt;img&gt;</code>","<code>&lt;image&gt;</code>","<code>&lt;pic&gt;</code>","<code>&lt;src&gt;</code>"],0],
+["Tartiblangan (raqamli) ro‘yxat tegi qaysi?",["<code>&lt;ul&gt;</code>","<code>&lt;ol&gt;</code>","<code>&lt;li&gt;</code>","<code>&lt;dl&gt;</code>"],1],
+["Qator uzish (yangi qator) uchun qaysi teg ishlatiladi?",["<code>&lt;break&gt;</code>","<code>&lt;lb&gt;</code>","<code>&lt;br&gt;</code>","<code>&lt;nl&gt;</code>"],2],
+["<code>&lt;img&gt;</code> tegida rasm manzili qaysi atributda yoziladi?",["<code>href</code>","<code>src</code>","<code>link</code>","<code>url</code>"],1],
+["Rasm yuklanmasa ko‘rsatiladigan matn qaysi atributda beriladi?",["<code>title</code>","<code>name</code>","<code>alt</code>","<code>text</code>"],2],
+["HTML5 hujjati qaysi deklaratsiya bilan boshlanadi?",["<code>&lt;!DOCTYPE html&gt;</code>","<code>&lt;html5&gt;</code>","<code>&lt;?html?&gt;</code>","<code>&lt;doctype&gt;</code>"],0],
+["Sahifa sarlavhasi (brauzer tabida ko‘rinadigan) qaysi tegda yoziladi?",["<code>&lt;h1&gt;</code>","<code>&lt;header&gt;</code>","<code>&lt;meta&gt;</code>","<code>&lt;title&gt;</code>"],3],
+["Jadvaldagi qator tegi qaysi?",["<code>&lt;td&gt;</code>","<code>&lt;tr&gt;</code>","<code>&lt;th&gt;</code>","<code>&lt;row&gt;</code>"],1],
+["Forma elementlarini o‘rab turuvchi teg qaysi?",["<code>&lt;input&gt;</code>","<code>&lt;fieldset&gt;</code>","<code>&lt;form&gt;</code>","<code>&lt;submit&gt;</code>"],2],
+["Parol kiritish maydoni uchun <code>input</code> turi qaysi?",["<code>type=\"secret\"</code>","<code>type=\"password\"</code>","<code>type=\"hidden\"</code>","<code>type=\"text\"</code>"],1],
+["Qaysi teg semantik (ma’noli) teg hisoblanadi?",["<code>&lt;div&gt;</code>","<code>&lt;span&gt;</code>","<code>&lt;article&gt;</code>","<code>&lt;b&gt;</code>"],2],
+["Havolani yangi oynada ochish uchun qaysi atribut ishlatiladi?",["<code>target=\"_blank\"</code>","<code>target=\"_self\"</code>","<code>new=\"true\"</code>","<code>open=\"new\"</code>"],0],
+["Qalin matn uchun semantik jihatdan eng to‘g‘ri teg qaysi (muhimlikni bildiradi)?",["<code>&lt;strong&gt;</code>","<code>&lt;bold&gt;</code>","<code>&lt;heavy&gt;</code>","<code>&lt;thick&gt;</code>"],0],
+["HTML izohi (komment) qanday yoziladi?",["<code>// izoh</code>","<code>/* izoh */</code>","<code>&lt;!-- izoh --&gt;</code>","<code># izoh</code>"],2],
+["<code>&lt;video&gt;</code> va <code>&lt;audio&gt;</code> teglari qaysi HTML versiyasida paydo bo‘lgan?",["HTML 2","HTML 4","XHTML","HTML5"],3],
+["Sahifaning navigatsiya havolalari uchun qaysi semantik teg mos?",["<code>&lt;nav&gt;</code>","<code>&lt;menu1&gt;</code>","<code>&lt;links&gt;</code>","<code>&lt;aside&gt;</code>"],0],
+["Bitta elementni ikkinchi sahifa qismida alohida belgilash uchun qaysi atribut noyob bo‘lishi kerak?",["<code>class</code>","<code>id</code>","<code>name</code>","<code>style</code>"],1],
+["CSS nima uchun ishlatiladi?",["Ma’lumotlar bazasi uchun","Sahifa mantig‘i uchun","Sahifa dizayni va ko‘rinishi uchun","Server yaratish uchun"],2],
+["Tashqi CSS faylni HTMLga ulash uchun qaysi teg ishlatiladi?",["<code>&lt;script&gt;</code>","<code>&lt;style src&gt;</code>","<code>&lt;css&gt;</code>","<code>&lt;link rel=\"stylesheet\"&gt;</code>"],3],
+["Matn rangini o‘zgartiruvchi CSS xossasi qaysi?",["<code>color</code>","<code>font-color</code>","<code>text-color</code>","<code>fg</code>"],0],
+["Fon rangini o‘zgartiruvchi xossa qaysi?",["<code>bgcolor</code>","<code>background-color</code>","<code>color-bg</code>","<code>back</code>"],1],
+["<code>class=\"karta\"</code> elementini CSSda qanday tanlaymiz?",["<code>#karta</code>","<code>karta</code>","<code>*karta</code>","<code>.karta</code>"],3],
+["<code>id=\"bosh\"</code> elementini CSSda qanday tanlaymiz?",["<code>#bosh</code>","<code>.bosh</code>","<code>@bosh</code>","<code>&amp;bosh</code>"],0],
+["Elementning tashqi bo‘sh joyini beruvchi xossa qaysi?",["<code>padding</code>","<code>border</code>","<code>margin</code>","<code>spacing</code>"],2],
+["Elementning ichki bo‘sh joyini beruvchi xossa qaysi?",["<code>margin</code>","<code>padding</code>","<code>gap</code>","<code>inset</code>"],1],
+["Box modelda ichdan tashqariga to‘g‘ri tartib qaysi?",["margin → border → padding → content","content → padding → border → margin","content → margin → padding → border","padding → content → border → margin"],1],
+["Elementlarni gorizontal/vertikal moslashuvchan joylashtirish uchun qaysi <code>display</code> qiymati ishlatiladi?",["<code>flex</code>","<code>inline</code>","<code>none</code>","<code>table-cell</code>"],0],
+["Flexboxda elementlarni asosiy o‘q bo‘ylab markazlash uchun qaysi xossa ishlatiladi?",["<code>align-items</code>","<code>justify-content</code>","<code>flex-wrap</code>","<code>order</code>"],1],
+["CSS Gridda ustunlarni belgilovchi xossa qaysi?",["<code>grid-template-columns</code>","<code>grid-rows</code>","<code>columns-grid</code>","<code>grid-cols</code>"],0],
+["Elementni ko‘rinmas qilib, joyini ham olib tashlaydigan qiymat qaysi?",["<code>visibility: hidden</code>","<code>opacity: 0</code>","<code>display: none</code>","<code>z-index: -1</code>"],2],
+["Elementni dastlabki joyiga nisbatan siljitish uchun qaysi <code>position</code> ishlatiladi?",["<code>static</code>","<code>relative</code>","<code>fixed</code>","<code>sticky1</code>"],1],
+["Burchaklarni yumaloqlash uchun qaysi xossa ishlatiladi?",["<code>corner-radius</code>","<code>round</code>","<code>border-radius</code>","<code>border-round</code>"],2],
+["Mobil qurilmalarga moslashish uchun CSSda nima ishlatiladi?",["<code>@media</code> so‘rovlari","<code>@import</code>","<code>@font-face</code>","<code>@keyframes</code>"],0],
+["Silliq o‘tish effekti (masalan, hoverda) uchun qaysi xossa ishlatiladi?",["<code>animation-name</code>","<code>transition</code>","<code>transform</code>","<code>filter</code>"],1],
+["CSS o‘zgaruvchisi (custom property) qanday e’lon qilinadi?",["<code>$rang: red;</code>","<code>@rang: red;</code>","<code>--rang: red;</code>","<code>var rang = red;</code>"],2],
+["Matn o‘lchamini o‘zgartiruvchi CSS xossasi qaysi?",["<code>font-size</code>","<code>text-size</code>","<code>font-style</code>","<code>size</code>"],0],
+["Foydalanuvchi sahifada ko‘radigan hamma narsa qaysi teg ichida yoziladi?",["<code>&lt;head&gt;</code>","<code>&lt;body&gt;</code>","<code>&lt;meta&gt;</code>","<code>&lt;footer&gt;</code>"],1]
+];
+
+const E = [
+`HTML sahifa tuzilmasini (sarlavha, matn, rasm kabi qismlarni) belgilaydi. CSS esa dizayn uchun, Python va SQL boshqa vazifalar uchun.`,
+`<code>&lt;a&gt;</code> (anchor) tegi <code>href</code> atributi bilan havola yaratadi. Rasm uchun <code>&lt;img&gt;</code>, jadval uchun <code>&lt;table&gt;</code> ishlatiladi.`,
+`<code>&lt;h1&gt;</code> dan <code>&lt;h6&gt;</code> gacha sarlavhalar bor: <code>h1</code> eng katta, <code>h6</code> eng kichik. <code>&lt;head&gt;</code> va <code>&lt;title&gt;</code> sarlavha emas.`,
+`Rasm faqat <code>&lt;img&gt;</code> tegi bilan qo‘yiladi. Boshqa variantlar HTMLda mavjud emas.`,
+`<code>&lt;ol&gt;</code> (ordered list) raqamli ro‘yxat yaratadi. <code>&lt;ul&gt;</code> markerli ro‘yxat, <code>&lt;li&gt;</code> esa ro‘yxat bandi.`,
+`<code>&lt;br&gt;</code> (break) matnni yangi qatorga o‘tkazadi. Boshqa variantlar HTMLda yo‘q.`,
+`Rasm manzili <code>src</code> (source) atributiga yoziladi. <code>href</code> havolalar uchun ishlatiladi.`,
+`<code>alt</code> (alternative text) rasm yuklanmasa ko‘rsatiladi va ekran o‘quvchilar uchun rasmni tavsiflaydi.`,
+`<code>&lt;!DOCTYPE html&gt;</code> brauzerga hujjat HTML5 ekanini bildiradi va u har doim fayl boshida turadi.`,
+`<code>&lt;title&gt;</code> brauzer tabida va qidiruv natijalarida ko‘rinadi, u <code>&lt;head&gt;</code> ichida yoziladi. <code>h1</code> esa sahifa ichidagi sarlavha.`,
+`<code>&lt;tr&gt;</code> (table row) jadval qatorini yaratadi. <code>&lt;td&gt;</code> oddiy katak, <code>&lt;th&gt;</code> sarlavha katagi.`,
+`<code>&lt;form&gt;</code> input va tugmalarni o‘rab turadi hamda ma’lumot yuborishni boshqaradi.`,
+`<code>type=&quot;password&quot;</code> kiritilgan belgilarni nuqtalar bilan yashiradi. <code>secret</code> degan tur mavjud emas.`,
+`<code>&lt;article&gt;</code> mazmuni mustaqil bo‘lgan qismni bildiradi (maqola, post). <code>div</code> va <code>span</code> hech qanday ma’no bermaydi.`,
+`<code>target=&quot;_blank&quot;</code> havolani yangi tabda ochadi. <code>_self</code> esa joriy tabda ochadi.`,
+`<code>&lt;strong&gt;</code> matnning muhimligini bildiradi (odatda qalin ko‘rinadi). <code>bold</code>, <code>heavy</code>, <code>thick</code> teglari yo‘q.`,
+`HTML izohi <code>&lt;!--</code> bilan boshlanib <code>--&gt;</code> bilan tugaydi. <code>//</code>, <code>/* */</code> va <code>#</code> boshqa tillarda ishlatiladi.`,
+`<code>&lt;video&gt;</code> va <code>&lt;audio&gt;</code> HTML5 bilan kirib keldi, shuning uchun ular plaginsiz ishlaydi.`,
+`<code>&lt;nav&gt;</code> navigatsiya havolalari blokini bildiradigan semantik tegdir. <code>aside</code> esa yon qismdagi qo‘shimcha kontent uchun.`,
+`<code>id</code> butun sahifada noyob bo‘lishi kerak. <code>class</code> esa bir nechta elementda takrorlanishi mumkin.`,
+`CSS (Cascading Style Sheets) sahifaning rangi, o‘lchami va joylashuvi kabi ko‘rinishini boshqaradi.`,
+`<code>&lt;link rel=&quot;stylesheet&quot; href=&quot;...&quot;&gt;</code> tashqi CSS faylni ulaydi. <code>&lt;script&gt;</code> esa JavaScript uchun.`,
+`Matn rangi <code>color</code> xossasi bilan beriladi. <code>font-color</code> va <code>text-color</code> CSSda mavjud emas.`,
+`Fon rangi <code>background-color</code> bilan beriladi. <code>bgcolor</code> eski HTML atributi bo‘lib, hozir ishlatilmaydi.`,
+`CSSda klass nuqta bilan tanlanadi: <code>.karta</code>. <code>#</code> belgisi id uchun.`,
+`CSSda id <code>#</code> belgisi bilan tanlanadi: <code>#bosh</code>. Nuqta esa klass uchun.`,
+`<code>margin</code> elementning tashqarisidagi, boshqa elementlargacha bo‘lgan masofani beradi.`,
+`<code>padding</code> kontent bilan chegara orasidagi ichki masofani beradi. <code>margin</code> esa tashqi masofa.`,
+`Box modelda ichida <code>content</code> turadi, uni <code>padding</code>, keyin <code>border</code>, eng tashqarida <code>margin</code> o‘rab oladi.`,
+`<code>display: flex</code> elementlarni moslashuvchan qator yoki ustun qilib joylashtiradi.`,
+`<code>justify-content</code> asosiy o‘q bo‘ylab joylashtiradi. <code>align-items</code> esa ko‘ndalang o‘q bo‘ylab ishlaydi.`,
+`<code>grid-template-columns</code> Grid ustunlarining soni va kengligini belgilaydi.`,
+`<code>display: none</code> elementni ko‘rinmas qiladi va joyini ham bo‘shatadi. <code>visibility: hidden</code> va <code>opacity: 0</code> joyini saqlab qoladi.`,
+`<code>relative</code> elementni o‘z joyiga nisbatan <code>top</code>, <code>left</code> bilan siljitishga imkon beradi. <code>static</code> siljimaydi, <code>fixed</code> ekranga nisbatan turadi.`,
+`Burchaklar <code>border-radius</code> xossasi bilan yumaloqlanadi. Boshqa nomlar CSSda yo‘q.`,
+`<code>@media</code> ekran kengligiga qarab turli uslub qo‘llaydi. Responsive (moslashuvchan) dizayn shu bilan qilinadi.`,
+`<code>transition</code> xossa o‘zgarishini silliq qiladi (masalan hoverda). <code>animation</code> murakkab harakatlar uchun, <code>@keyframes</code> bilan ishlatiladi.`,
+`CSS o‘zgaruvchisi <code>--rang: red;</code> ko‘rinishida e’lon qilinadi va <code>var(--rang)</code> bilan ishlatiladi.`,
+`<code>font-size</code> matn o‘lchamini beradi. <code>font-style</code> esa yozuv uslubi (masalan italic) uchun.`,
+`<code>&lt;body&gt;</code> ichida foydalanuvchi ko‘radigan hamma narsa yoziladi. <code>&lt;head&gt;</code> da esa sarlavha va meta ma’lumotlar turadi.`
+];
+
+const $=id=>document.getElementById(id);
+let i=0,score=0,answers=[],locked=false;
+
+function show(){
+  const [q,o,c]=Q[i];
+  locked=false;
+  $('num').textContent=`Savol ${i+1} / ${Q.length}`;
+  $('sc').textContent=`To‘g‘ri: ${score}`;
+  $('fill').style.width=(i/Q.length*100)+'%';
+  $('q').innerHTML=q;
+  $('q').classList.remove('anim');void $('q').offsetWidth;$('q').classList.add('anim');
+  $('opts').innerHTML='';
+  $('why').classList.add('hide');
+  o.forEach((t,k)=>{
+    const b=document.createElement('button');
+    b.className='opt anim';b.style.animationDelay=(k*70+80)+'ms';b.innerHTML=t;
+    b.onclick=()=>pick(k);
+    $('opts').appendChild(b);
+  });
+  $('next').disabled=true;
+  $('next').textContent=i===Q.length-1?'Natijani ko‘rish':'Keyingi';
+}
+
+function pick(k){
+  if(locked)return;locked=true;
+  const c=Q[i][2];
+  answers[i]=k;
+  if(k===c)score++;
+  [...$('opts').children].forEach((b,n)=>{
+    b.disabled=true;b.style.animationDelay='0ms';
+    if(n===c)b.classList.add('ok');
+    else if(n===k)b.classList.add('bad');
+  });
+  if(k!==c){
+    $('why').innerHTML=`<b>Noto‘g‘ri.</b> To‘g‘ri javob: ${Q[i][1][c]}<br>${E[i]}`;
+    $('why').classList.remove('hide');
+  }
+  $('sc').textContent=`To‘g‘ri: ${score}`;
+  if(k===c){$('sc').classList.remove('bump');void $('sc').offsetWidth;$('sc').classList.add('bump');}
+  $('next').disabled=false;
+  $('next').focus();
+}
+
+$('next').onclick=()=>{
+  if(i<Q.length-1){i++;show();}else finish();
+};
+
+function finish(){
+  $('quiz').classList.add('hide');
+  $('result').classList.remove('hide');
+  $('fill').style.width='100%';
+  const p=Math.round(score/Q.length*100);
+  $('result').classList.add('enter');
+  let n=0;const tick=()=>{ $('final').textContent=`${n} / ${Q.length} (${Math.round(n/Q.length*100)}%)`; if(n<score){n++;setTimeout(tick,70);} };tick();
+  if(p>=60)confetti();
+  $('msg').textContent=p>=85?'Ajoyib natija!':p>=60?'Yaxshi, lekin yana mashq qiling.':'HTML va CSS asoslarini yana takrorlang.';
+  const wrong=Q.map((x,n)=>({x,n})).filter(({x,n})=>answers[n]!==x[2]);
+  $('review').innerHTML=wrong.length?'<h3>Xato javoblar</h3>'+wrong.map(({x,n})=>
+    `<div class="rev"><b>${n+1}. ${x[0]}</b><span class="n">Sizning javobingiz: ${x[1][answers[n]]}</span><br><span class="y">To‘g‘ri javob: ${x[1][x[2]]}</span><br><small>${E[n]}</small></div>`).join(''):'';
+}
+
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cols=['#5b8cff','#ff5fa2','#ffb020','#22d3a0','#a85bff'];
+  for(let k=0;k<60;k++){
+    const d=document.createElement('i');d.className='conf';
+    d.style.left=Math.random()*100+'vw';
+    d.style.background=cols[k%cols.length];
+    d.style.animationDuration=(2+Math.random()*2)+'s';
+    d.style.animationDelay=Math.random()*.6+'s';
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),5000);
+  }
+}
+
+$('again').onclick=()=>{
+  i=0;score=0;answers=[];
+  $('result').classList.add('hide');
+  $('quiz').classList.remove('hide');
+  show();
+};
+
+const bg=$('bg'),syms=['&lt;/&gt;','{ }','#','.css','&lt;div&gt;','&lt;p&gt;','</>',':hover','flex','html','&lt;a&gt;','/* */'];
+const cols=['#5b8cff','#ff5fa2','#ffb020','#22d3a0','#a85bff','#22b8ff'];
+for(let k=0;k<32;k++){
+  const e=document.createElement('span');e.className='sym';e.style.color=cols[k%cols.length];
+  e.innerHTML=syms[k%syms.length];
+  e.style.left=(Math.random()*95)+'vw';
+  e.style.fontSize=(14+Math.random()*22)+'px';
+  e.style.animationDuration=(14+Math.random()*16)+'s';
+  e.style.animationDelay=(-Math.random()*20)+'s';
+  bg.appendChild(e);
+}
+for(let k=0;k<12;k++){
+  const e=document.createElement('i');e.className='shp';
+  const z=18+Math.random()*34;
+  e.style.cssText=`left:${Math.random()*95}%;top:${Math.random()*95}%;width:${z}px;height:${z}px;border-color:${cols[k%cols.length]};border-radius:${k%3===0?'50%':k%3===1?'6px':'0'};animation-duration:${10+Math.random()*14}s;animation-delay:${-Math.random()*10}s`;
+  bg.appendChild(e);
+}
+addEventListener('mousemove',ev=>{
+  const x=(ev.clientX/innerWidth-.5)*40,y=(ev.clientY/innerHeight-.5)*40;
+  bg.style.transform=`translate(${-x}px,${-y}px)`;
+});
+
+show();
+</script>
+</body>
+</html>
